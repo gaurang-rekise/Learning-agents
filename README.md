@@ -18,10 +18,12 @@ Everything here exists to build that dependency graph in the learner's head: fou
 |---|---|
 | [`pedagogy/`](pedagogy/) | **The method.** Start here. Model-agnostic — no provider, no tool names. |
 | [`agents/`](agents/) | Nine specialist agents as YAML. Bindings of the method. |
+| [`tools/`](tools/) | The executable half — scheduling, archive parsing, the session digest, the review page. Stdlib Python, no dependencies. |
 | [`prompts/orchestrator.md`](prompts/orchestrator.md) | Routing and the five-phase session lifecycle. |
 | [`learner_records/TEMPLATES/`](learner_records/) | Blank scaffolds. Your actual records live in your own workspace, not here. |
 | [`.claude/`](.claude/) | Claude Code native runtime — skills, subagents, commands, hooks. |
 | [`install/`](install/) | Install the pack into any supported workspace. |
+| [`tests/`](tests/) | `tests/run.sh`. Every `test_regression_*` pins a bug that shipped silently. |
 
 ## The method, briefly
 
@@ -31,9 +33,15 @@ Everything here exists to build that dependency graph in the learner's head: fou
 
 **Quizzes as instruments.** Every wrong option is a real misconception, so *which* wrong answer you pick is a diagnosis. Every quiz carries an explicit "I don't know" that is never graded wrong — without it you guess, and a lucky guess is recorded as knowledge you don't have.
 
-**Multiple formats.** Quizzes confirm understanding. Flashcards make facts instant. Speed drills make procedures fluent. Explanation exercises prove the model is real. Labs and transfer tasks prove it survives contact with a problem nobody labelled.
+**Multiple formats.** Quizzes confirm understanding. Flashcards make facts instant. Speed drills make procedures fluent. Explanation exercises prove the model is real. Labs and transfer tasks prove it survives contact with a problem nobody labelled. And notes — the one artifact the learner writes rather than receives, from memory after a node rather than transcribed during it, which makes writing them a recall test that leaves a document behind.
 
-**Persistence.** Sessions end with a written log whose last section is an executable script for the next session's opening move.
+**Confidence, not just accuracy.** Every graded answer carries *sure / think so / guessing*, collected before the answer is shown. A success rate alone cannot tell a learner who knows which quarter they are unsure of from one who is certain throughout, and the second is the one in trouble. A correct guess is scheduled as a miss; a confident miss is a wrong model rather than a gap, and earns a cold re-test in a later session instead of a same-day recheck that only confirms the learner remembers being told.
+
+**Techniques that actually run.** [`pedagogy/techniques.md`](pedagogy/techniques.md) lists what the system uses, what it refuses (rereading, learning styles, massed practice) and — the column that matters — what implements each one. That column exists because this repo once specified SM-2 in full and computed it nowhere: the one real deck logged eleven cards and zero reviews across six months while the node two of them drill regressed twice. A technique with nothing in that column is a technique the system does not have.
+
+**Persistence.** Sessions end with a written log whose last section is an executable script for the next session's opening move. Restore is mechanical: elapsed-gap severity, owed re-tests, and cards ranked by what is being lost rather than by date — and when a long gap meets an owed cold re-test, it says so, because an entry point written for a one-week gap can prescribe an opening move that primes the very thing the re-test measures.
+
+**Review without a session.** `tools/deck_page.py` renders the deck as a standalone page — a link that works on a phone, with no agent running. That was the missing piece: review had always required starting a session, and five minutes of flashcards is never worth a session.
 
 ## Getting started
 
