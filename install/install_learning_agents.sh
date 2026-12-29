@@ -157,6 +157,7 @@ install_records() {
   seed_file "$tpl/deck.md"    "$dst/deck.md"
   seed_file "$tpl/session.md" "$dst/sessions/_TEMPLATE.md"
   seed_file "$tpl/drills-README.md" "$dst/drills/README.md"
+  seed_file "$tpl/notes.md" "$dst/notes.md"
 }
 
 # tools/ is code, not a record: it is overwritten on every install so a learner

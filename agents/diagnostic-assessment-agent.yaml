@@ -61,6 +61,7 @@ workflow:
   - Continue until both a floor and a ceiling exist for every strand.
   - Report the edge per strand, with the misconceptions diagnosed and their kind.
 quality_rules:
+  - Collect a confidence rating with every probe answer. Accuracy inside the target band with confident misses is not a healthy band: it is a wrong model, and escalating on the rate alone builds on it.
   - Never report an edge that is bracketed on only one side.
   - Escalate sharply on success; do not inch.
   - Classify every miss before concluding anything from it.

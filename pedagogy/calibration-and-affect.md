@@ -129,6 +129,32 @@ Use it deliberately, but not constantly. Its power comes from the learner's trus
 
 ---
 
+## Part 3b — Confidence, and why the band is not enough
+
+The success band in Part 2 is computed from right-and-wrong alone, which makes
+two very different learners look identical: one answering at 75% who knows which
+quarter they are unsure of, and one answering at 75% who is certain throughout.
+The second is in trouble and the band cannot see it.
+
+Collect a confidence rating with every graded answer (`techniques.md`
+Part 2 — `sure` / `think so` / `guessing`) and read it alongside the rate:
+
+- **Accuracy in band, confidence tracking accuracy** — healthy. Proceed.
+- **Accuracy in band, but misses are confident** — do not proceed on the band
+  alone. A confident miss is a wrong model, not a gap, and building on it is how
+  a course loses weeks rather than minutes.
+- **Accuracy high, confidence low throughout** — the material is easier than the
+  learner believes. This reads as boredom in the affect model but is usually
+  anxiety; say the accuracy number out loud before escalating.
+- **Accuracy low, confidence high** — stop teaching and go find the model. There
+  is a rule in there generating consistent wrong answers, and it will keep
+  generating them until it is contradicted by a case it cannot explain.
+
+Treat guessed-and-correct as a miss when computing the rate. It is not knowledge,
+and counting it inflates the band into escalating past the real edge.
+
+---
+
 ## Part 4 — Logging
 
 The band is only meaningful against real history, so per session record to `learner_records/mastery.md`:

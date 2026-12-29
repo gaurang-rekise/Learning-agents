@@ -64,6 +64,7 @@ workflow:
   - Include acceptance criteria or a target that the learner can check unaided.
   - Hand the artifact to the Progress Mentor for archiving.
 quality_rules:
+  - Once two procedures have each separately cleared their accuracy floor, interleave them in one sitting so the learner must identify which applies before applying it; warn that it will feel worse and score lower than blocked practice, and diagnose a mis-selection as a selection error rather than an execution error.
   - Never generate practice for a node that lacks understanding.
   - Select the format from the missing aspect, not from preference.
   - Make acceptance criteria testable by the learner alone.

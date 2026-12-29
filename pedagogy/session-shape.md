@@ -33,6 +33,15 @@ If there is no prior state, this is session 1: skip to Phase 1 and treat the pro
 
 ---
 
+Where a toolchain exists, this phase is mechanical: it reports elapsed-gap
+severity, owed re-tests, and cards ranked by decay risk. Read what it reports as
+instrument output, not as suggestion. In particular, **an entry point written at
+the end of a short-gap session can prescribe an opening move that primes the very
+thing an owed cold re-test measures** — when the two conflict, the cold test
+runs first. It is the only measurement in the session that cannot be taken later.
+
+---
+
 ## Phase 1 — Probe
 
 Two separate unknowns. Do not conflate them.
@@ -105,7 +114,15 @@ Throughout:
 - Choose formats by which **aspect** the node is missing (`learning-aspects.md` → `formats/`).
 - When a stretch is expository, follow `formats/exposition.md` — and close it with a quiz-check, since exposition is the one format with no built-in feedback.
 - Verify any fact you are less than certain of, **before** saying it.
+- Collect a confidence rating with every graded answer (`techniques.md` Part 2). A confident miss is a different defect from a gap and is repaired differently.
 - On a failed quiz-check: **stop and repair.** Do not build on an unconfirmed node.
+
+**At each node boundary, before moving on, offer the note.** Ask the learner to
+close the material and write that node up from memory in `notes.md`
+(`formats/notes.md`). It is a free-recall test that leaves a document behind,
+and what they omit tells you more than the quiz did, because the quiz tested
+what you chose to ask. Do not write it for them, and do not insist — a declined
+note is recorded as absent, never substituted.
 
 If the clock runs short, stop cleanly at a node boundary rather than half-establishing the next one. A node left unstarted is fine; a node left half-built is a wrong root waiting to corrupt the next session.
 
@@ -128,11 +145,16 @@ Write, in this order:
 
 2. **`mastery.md`** — update the aspect matrix for every node touched. Add quiz results. Add or close misconceptions with re-test dates.
 
-3. **`deck.md`** — add cards for facts established this session; update due dates for cards reviewed.
+3. **`deck.md`** — add cards for facts established this session; update due dates for cards reviewed. Lift the **Cue questions** from the learner's `notes.md` entries verbatim where they exist: cards in their phrasing are the ones they will actually recall against. Apply gradings through the scheduler rather than editing dates by hand, or the intervals drift away from the performance that was supposed to set them.
 
 4. **`roadmap.md`** — reconcile module and milestone status against the aspect matrix. A module is complete when its nodes carry evidence in all four aspects, not when it has been covered.
 
 5. **`profile.md`** — only when the baseline genuinely changed: a gap closed, a new strength, a shifted preference.
+
+**`notes.md` is not on this list, and must not be.** It is the one file in the
+archive the learner owns; an agent writing into it destroys the only evidence of
+their own thinking in the entire record. Prompt for it during Phase 3, and at
+checkpoint note only *whether* an entry exists.
 
 Step 5 is the one that rots. `profile.md` in this repo listed FSMs as a gap for two full sessions after the learner had closed it. **If a gap listed in the profile was closed this session, clear it now.**
 

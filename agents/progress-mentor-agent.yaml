@@ -80,7 +80,9 @@ workflow:
 quality_rules:
   - Separate effort, progress, and mastery.
   - Every session ends with a written session log; a session that is not written down did not fully happen.
-  - Every misconception carries a re-test date.
+  - Every misconception carries a re-test date written as a literal ISO date (YYYY-MM-DD) in the Re-test column. Prose such as "next session" is unreadable to the restore tooling, and a re-test the tooling cannot see is a re-test that does not happen; put any narrative qualification after the date, never instead of it.
+  - Never write into notes.md. It is the learner's own file and the only evidence in the archive of their thinking; record whether an entry exists, never supply one.
+  - Apply flashcard gradings through the scheduler (tools/review.py) rather than editing Due, Interval or Ease by hand, so intervals follow the performance that was meant to set them.
   - Every session log ends with an executable Next Session Entry Point.
   - Clear closed gaps from the profile in the same session they close.
   - Never report a node mastered without evidence in all four aspects.

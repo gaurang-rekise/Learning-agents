@@ -41,10 +41,20 @@ Legend: `x` evidence recorded · `~` partial, see note · `-` none
 
 ## Misconception log
 
-**Every entry carries a re-test date.** One without a date was never dislodged — it just stopped being visible.
+**Every entry carries a re-test date, written as a literal `YYYY-MM-DD`.** One
+without a date was never dislodged — it just stopped being visible. Prose in
+this column ("cold re-test next session") is unreadable to the restore tooling,
+and a re-test nothing can see is a re-test that does not happen: this archive
+lost its highest-priority action that way for three months. Put any narrative
+qualification *after* the date, never instead of it. Use `—` only when the entry
+is genuinely closed.
 
-| # | Misconception | Caught | Status | Re-test |
-|---|---|---|---|---|
+Record the confidence the learner held when they got it wrong. A confident miss
+is a wrong model and needs a contradicting case; an unconfident one is an
+ordinary gap and needs teaching.
+
+| # | Misconception | Caught | Confidence | Status | Re-test |
+|---|---|---|---|---|---|
 
 ---
 
