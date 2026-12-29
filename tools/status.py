@@ -88,7 +88,13 @@ def collect(records_dir: str, now: _dt.date | None = None) -> dict:
 
 
 def render(d: dict) -> str:
-    if not any([d.get("goal"), d.get("last_session"), d.get("cards_total")]):
+    # Render whenever the archive has anything to say. An earlier version
+    # gated on goal/session/cards alone, so a partially-populated archive
+    # holding an overdue re-test rendered nothing at all -- silence in exactly
+    # the case the digest exists for.
+    if not any([d.get("goal"), d.get("roadmap"), d.get("last_session"),
+                d.get("cards_total"), d.get("nodes"), d.get("owed_retests"),
+                d.get("warnings")]):
         return ""
     L: list[str] = ["## Learner state restored", ""]
     if d["goal"]:
