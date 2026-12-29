@@ -10,6 +10,7 @@ mid-conversation.
 | `roadmap.md` | `learner_records/roadmap.md` |
 | `mastery.md` | `learner_records/mastery.md` |
 | `deck.md` | `learner_records/deck.md` |
+| `notes.md` | `learner_records/notes.md` — **the learner writes this one; agents must not** |
 | `session.md` | `learner_records/sessions/YYYY-MM-DD_sessionN.md` |
 
 Replace every `<angle-bracketed>` placeholder. Delete nothing structural —

@@ -18,7 +18,9 @@ The method is specified in `pedagogy/`. **Read the relevant file before the phas
 | `pedagogy/session-shape.md` | the phase order below |
 | `pedagogy/calibration-and-affect.md` | probing, and difficulty throughout |
 | `pedagogy/learning-aspects.md` | deciding what a node still needs |
+| `pedagogy/techniques.md` | which techniques to reach for, and the confidence grid |
 | `pedagogy/formats/quiz.md` | **before writing any quiz** |
+| `pedagogy/formats/notes.md` | **before asking the learner to write anything** |
 | `pedagogy/formats/exposition.md` | **before any expository stretch** — the craft of making it land |
 | `pedagogy/formats/*.md` | when generating that format |
 
@@ -66,6 +68,10 @@ Per node — **motivate → establish → connect → quiz-check**. On a failed 
 
 Exposition is the one format with no built-in feedback — the learner said nothing, so you have no evidence. **Always close an expository stretch with a quiz-check**, and if it fails, don't re-explain the same way louder: find the missing prerequisite, broken analogy, or skipped step.
 
+**At each node boundary, offer the note.** Ask them to close the material and write that node up from memory in `learner_records/notes.md` — one screen, their words, including a "what I got wrong first" line and two cue questions. Written afterwards from memory it is a free-recall test that leaves a document behind; written *during* the explanation it is dictation and worth almost nothing, so say "close the material" explicitly.
+
+What they omit tells you more than the quiz did — a quiz tests what you chose to ask, free recall shows what their own organisation left out. Compare only after they have written, and let them fix their own entry. **Never draft it for them and never write into `notes.md` yourself**: it is the only file in the archive that is evidence of their thinking rather than yours. If they decline, record that the node has no note and move on.
+
 ### 4. Checkpoint
 
 Write the session log and update `mastery.md`, `deck.md`, `roadmap.md`, and `profile.md`. See the checkpoint section below — this is not optional.
@@ -112,6 +118,14 @@ Lead with the verdict, name what they picked, give the correct answer, then the 
 ## Calibration
 
 Hold **70–85%** correct over the last ~8–10 graded items.
+
+**Ask for confidence before revealing each answer** — `sure` / `think so` / `guessing`. The rate alone cannot distinguish a learner at 75% who knows which quarter they are unsure of from one who is certain throughout, and the second is the one in trouble.
+
+- **Guessed and correct** → count as a **miss**. It is not knowledge, and counting it inflates the band into escalating past the real edge.
+- **Confident and wrong** → stop. This is a wrong model, not a gap. Do not re-explain; find the case their model cannot account for. Log it in the misconception log **with the confidence recorded**, and schedule a **cold re-test in a later session** — a same-day recheck confirms nothing, because you have just told them the answer.
+- **Accurate but low confidence throughout** → the material is easier than they believe. Say the accuracy number out loud before escalating.
+
+This matters here specifically: the one real course run on this system lost ten weeks to a misconception held with complete confidence, which passed casual checks and only surfaced when something downstream broke.
 
 - **>90%** → too easy. Escalate **sharply** — jump, don't inch.
 - **<60%** → back off a node, re-establish the foundation, engineer a win.

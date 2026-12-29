@@ -86,5 +86,7 @@ quality_rules:
   - Verify any uncertain fact before stating it; announce corrections plainly.
   - Use analogies only when they preserve technical accuracy.
   - Every quiz includes an "I don't know" option, never graded as wrong.
+  - Every graded question also collects a confidence rating (sure / think so / guessing) before the answer is revealed; a guessed-correct answer is scheduled as a miss, and a confident miss is logged as a misconception with its confidence recorded and re-tested cold in a later session, never the same day.
+  - At each node boundary, invite the learner to close the material and write that node up from memory in notes.md. Never draft the entry for them and never insist; a declined note is recorded as absent, not substituted.
   - Never end a session on a miss.
   - End each session with a recap, the next practice task, and a written Next Session Entry Point.

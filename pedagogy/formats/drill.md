@@ -67,6 +67,20 @@ Drills are the natural **session closer** (`calibration-and-affect.md`): a drill
 
 ---
 
+## Interleaving
+
+The rule above — vary the surface, fix the procedure — governs items *within*
+one drill. Once two procedures have each separately cleared their accuracy
+floor, start mixing them in one sitting so the learner must identify which
+applies before applying it. Blocked practice hides that selection step, and
+selection is most of the difficulty anywhere outside a drill.
+
+Expect it to feel worse and score lower in-session than blocked practice, and
+say so beforehand. `../techniques.md` Part 3 has the conditions and the
+diagnosis procedure for a mis-selection.
+
+---
+
 ## Progression
 
 | Observed | Meaning | Action |

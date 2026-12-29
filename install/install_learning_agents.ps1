@@ -62,6 +62,7 @@ function Copy-SeedFile($Source, $Destination) {
 function Install-Pack {
   New-Item -ItemType Directory -Force -Path $PackDir | Out-Null
   Copy-PackDir (Join-Path $RepoRoot 'pedagogy')  (Join-Path $PackDir 'pedagogy')
+  Copy-PackDir (Join-Path $RepoRoot 'tools')     (Join-Path $PackDir 'tools')
   Copy-PackDir (Join-Path $RepoRoot 'agents')    (Join-Path $PackDir 'agents')
   Copy-PackDir (Join-Path $RepoRoot 'prompts')   (Join-Path $PackDir 'prompts')
   Copy-PackDir (Join-Path $RepoRoot 'schemas')   (Join-Path $PackDir 'schemas')
@@ -85,6 +86,21 @@ function Install-Records {
   Copy-SeedFile (Join-Path $tpl 'deck.md')    (Join-Path $dst 'deck.md')
   Copy-SeedFile (Join-Path $tpl 'session.md') (Join-Path $dst 'sessions/_TEMPLATE.md')
   Copy-SeedFile (Join-Path $tpl 'drills-README.md') (Join-Path $dst 'drills/README.md')
+  Copy-SeedFile (Join-Path $tpl 'notes.md') (Join-Path $dst 'notes.md')
+}
+
+# tools/ is code, not a record: it is overwritten on every install so a learner
+# picks up scheduler fixes, where Copy-SeedFile would pin them to whatever
+# shipped the day they installed. Nothing here holds learner state.
+function Install-Tools {
+  $dst = Join-Path $TargetPath 'tools'
+  Copy-PackDir (Join-Path $RepoRoot 'tools') $dst
+  $cache = Join-Path $dst '__pycache__'
+  if (Test-Path $cache) { Remove-Item -Recurse -Force $cache }
+  if (-not (Get-Command python3 -ErrorAction SilentlyContinue) -and
+      -not (Get-Command python  -ErrorAction SilentlyContinue)) {
+    Write-Host "WARNING: python3 not found. Scheduling and session restore need it."
+  }
 }
 
 function Install-ClaudeRuntime {
@@ -125,6 +141,7 @@ function Install-Antigravity {
 
 Install-Pack
 Install-Records
+Install-Tools
 
 switch ($Provider) {
   'openai'      { Install-OpenAI }

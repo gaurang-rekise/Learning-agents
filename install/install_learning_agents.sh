@@ -124,6 +124,10 @@ seed_file() {
     echo "Keeping existing learner record: $dst"
     return 0
   fi
+  if [[ ! -e "$src" ]]; then
+    echo "WARNING: template missing, skipped: $src"
+    return 0
+  fi
   cp "$src" "$dst"
   echo "Seeded: $dst"
 }
@@ -131,6 +135,7 @@ seed_file() {
 install_pack() {
   mkdir -p "$PACK_DIR"
   copy_dir "$REPO_ROOT/pedagogy" "$PACK_DIR/pedagogy"
+  copy_dir "$REPO_ROOT/tools" "$PACK_DIR/tools"
   copy_dir "$REPO_ROOT/agents" "$PACK_DIR/agents"
   copy_dir "$REPO_ROOT/prompts" "$PACK_DIR/prompts"
   copy_dir "$REPO_ROOT/schemas" "$PACK_DIR/schemas"
@@ -152,6 +157,19 @@ install_records() {
   seed_file "$tpl/deck.md"    "$dst/deck.md"
   seed_file "$tpl/session.md" "$dst/sessions/_TEMPLATE.md"
   seed_file "$tpl/drills-README.md" "$dst/drills/README.md"
+  seed_file "$tpl/notes.md" "$dst/notes.md"
+}
+
+# tools/ is code, not a record: it is overwritten on every install so a learner
+# picks up scheduler fixes, where seed_file would pin them to whatever shipped
+# the day they installed. Nothing here holds learner state.
+install_tools() {
+  copy_dir "$REPO_ROOT/tools" "$TARGET/tools"
+  rm -rf "$TARGET/tools/__pycache__"
+  chmod +x "$TARGET/tools/"*.py 2>/dev/null || true
+  if ! command -v python3 >/dev/null 2>&1; then
+    echo "WARNING: python3 not found. Scheduling and session restore need it."
+  fi
 }
 
 install_claude_runtime() {
@@ -196,6 +214,7 @@ install_antigravity() {
 
 install_pack
 install_records
+install_tools
 case "$PROVIDER" in
   openai) install_openai ;;
   claude) install_claude ;;

@@ -52,6 +52,21 @@ Never write your own uncertainty option into `options`. There is exactly one, an
 
 ---
 
+## Confidence is the second bit
+
+**Ask for a confidence rating with every answer, before revealing anything** —
+`sure` / `think so` / `guessing`. See `../techniques.md` Part 2 for the full
+grid and what each cell means.
+
+The reason it belongs in the quiz itself: a right answer and a lucky guess are
+the same observation without it, and confident-and-wrong — the cell that costs
+the most — is invisible. Log the rating alongside the answer. A
+guessed-and-correct answer is scheduled as a miss; a confident miss is logged as
+a misconception with its confidence recorded, and earns a cold re-test in a
+later session rather than a same-day recheck.
+
+---
+
 ## Distractors are instrumentation
 
 Treat each wrong option as a **diagnostic probe, not filler.**
