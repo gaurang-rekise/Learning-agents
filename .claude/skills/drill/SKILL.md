@@ -105,11 +105,42 @@ Run it: state the target aloud, time the whole set (never per-item — that indu
 
 ## Published decks
 
-For review between sessions, publish the deck as an Artifact — flip, grade, and progress held in page state so practice doesn't require starting Claude.
+**This is the highest-leverage thing in the skill, and the reason review never
+happened.** Reviewing required starting an agent session, and five minutes of
+flashcards is not worth a session — so across six months the deck was
+specified, scheduled, and never once opened. A link that works on a phone
+removes that cost entirely.
 
-Before building one, **load the `artifact-capabilities` skill** to check what persistence this account has, then design per `artifact-design`.
+Generate the page from the deck:
 
-`deck.md` remains the source of truth. Reconcile anything reviewed in the page back into it at the next checkpoint.
+```bash
+python3 tools/deck_page.py learner_records -o /tmp/deck.html --title "<topic> — review"
+```
+
+One self-contained HTML file, no external requests, ordered by decay risk
+rather than by date. It asks for confidence before revealing each answer, and
+**records a guessed-and-correct answer as `Again` in code** rather than relying
+on the learner to remember the rule.
+
+Create it as an artifact with `publish_files`, then declare the `db` capability
+(`{"db": {}}`). With `db` declared, grades sync off the page, and at the next
+session you collect them without any copy-paste:
+
+```
+db_list(slug, "reviews")            # each doc: cardId, grade, confidence, at
+python3 tools/review.py learner_records grade --batch '[{"card_id":"…","grade":"…"}]'
+```
+
+Without `db` — any other runtime — the page falls back to browser storage and
+shows the exact `grade --batch` command to paste back. `claude.use()` resolving
+null is the documented way to detect that, so one file covers both.
+
+**The page never computes SM-2.** It records what was graded; `tools/srs.py`
+remains the only scheduler. Two implementations of the same arithmetic drift,
+and a drifting scheduler is the failure this whole toolchain exists to fix.
+
+`deck.md` remains the source of truth. Regenerate the page after a checkpoint
+rather than editing it.
 
 ## Where drills belong in a session
 
